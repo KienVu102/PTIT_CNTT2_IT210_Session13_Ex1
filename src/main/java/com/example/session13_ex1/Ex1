@@ -1,0 +1,21 @@
+Phân tích kỹ thuật
+1. Tại sao thiếu hibernate.dialect khiến Hibernate không thể khởi động?
+Hibernate là một framework ORM (Object-Relational Mapping) hỗ trợ rất nhiều loại hệ
+quản trị cơ sở dữ liệu (DBMS) khác nhau như MySQL, PostgreSQL, Oracle, SQL Server...
+
+Mỗi DBMS này lại có một "ngôn ngữ" (cú pháp SQL) riêng biệt cho các tác vụ như phân trang,
+kiểu dữ liệu, hoặc các hàm đặc thù. Dialect đóng vai trò là "người thông dịch". Nếu không có
+nó, Hibernate không biết phải dịch các câu lệnh HQL/Criteria từ Java sang chuẩn SQL nào để DBMS
+mục tiêu có thể hiểu được. Do đó, nó sẽ báo lỗi ngay lập tức để tránh thực thi sai.
+
+2. Thuộc tính giúp tự động tạo bảng từ Java Class?
+Đó chính là thuộc tính hibernate.hbm2ddl.auto.
+Các giá trị phổ biến bao gồm:
+
+update: Cập nhật cấu trúc bảng dựa trên Entity (không xóa dữ liệu cũ).
+
+create: Luôn tạo mới bảng khi khởi động (xóa dữ liệu cũ).
+
+create-drop: Tạo bảng khi khởi động và xóa bảng khi dừng ứng dụng.
+
+none: Không làm gì cả.
